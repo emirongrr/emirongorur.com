@@ -1,10 +1,23 @@
 import { type SchemaTypeDefinition } from "sanity";
 
-import job from "./job";
-import project from "./projects";
+import authorType from "./authorType";
 import blockContent from "./blockContent";
-import { code } from "./code";
+import job from "./job";
+import postType from "./postType";
+import project from "./projects";
+import quiz from "./quiz";
+import { table } from "./table";
+import { youtube } from "./youtube";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [job, project, blockContent, code],
+  types: [
+    postType,
+    authorType,
+    project,
+    job,
+    blockContent,
+    quiz,
+    table,
+    youtube,
+  ],
 };

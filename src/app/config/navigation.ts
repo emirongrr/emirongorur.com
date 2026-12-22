@@ -1,32 +1,19 @@
-import { Locale, routeLabels, siteConfig } from "./site";
+import { Locale, RouteKey, routeLabels, routeMetadata } from "./site";
 
 export type NavigationItem = {
+  key: RouteKey;
   title: string;
   href: string;
-  external?: boolean;
 };
 
-export function getNavigationItems(lng: string): NavigationItem[] {
-  const locale = lng === "tr" ? "tr" : "en";
-  const labels = routeLabels[locale as Locale];
+const order: RouteKey[] = ["home", "about", "projects", "blog"];
 
-  return [
-    {
-      title: labels.home,
-      href: `/${locale}`,
-    },
-    {
-      title: labels.about,
-      href: `/${locale}/about`,
-    },
-    {
-      title: labels.projects,
-      href: `/${locale}/projects`,
-    },
-    {
-      title: labels.blog,
-      href: `${siteConfig.blogUrl}/${locale}`,
-      external: true,
-    },
-  ];
+export function getNavigationItems(lng: string): NavigationItem[] {
+  const locale: Locale = lng === "tr" ? "tr" : "en";
+
+  return order.map((key) => ({
+    key,
+    title: routeLabels[locale][key],
+    href: routeMetadata[locale][key].path,
+  }));
 }

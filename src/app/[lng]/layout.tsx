@@ -1,5 +1,6 @@
 import { dir } from "i18next";
 import { languages, fallbackLng } from "../i18n/settings";
+import { JsonLd } from "@components/JsonLd";
 import { Navbar } from "@components/Navbar";
 import { Inter } from "next/font/google";
 import { Providers } from "../provider";
@@ -10,7 +11,7 @@ import { buildPageMetadata, buildSiteJsonLd } from "../lib/seo";
 import { siteConfig } from "../config/site";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--inter",
 });
@@ -28,11 +29,10 @@ export async function generateMetadata({
   return {
     ...buildPageMetadata(lng, "home"),
     metadataBase: new URL(siteConfig.url),
-    applicationName: `${siteConfig.name} Portfolio`,
-    generator: "Next.js",
-    referrer: "origin-when-cross-origin",
+    applicationName: siteConfig.name,
+    referrer: "strict-origin-when-cross-origin",
     other: {
-      "apple-mobile-web-app-title": `${siteConfig.name} Portfolio`,
+      "apple-mobile-web-app-title": siteConfig.name,
     },
   };
 }
@@ -51,7 +51,13 @@ export default async function RootLayout({
   const siteJsonLd = buildSiteJsonLd(lng);
 
   return (
-    <html id="home" className="dark" lang={lng} dir={dir(lng)}>
+    <html
+      id="home"
+      className="dark"
+      lang={lng}
+      dir={dir(lng)}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico" />
@@ -62,18 +68,12 @@ export default async function RootLayout({
       >
         <Providers>
           <Navbar lng={lng} />
-          <section>
+          <main>
             {siteJsonLd.map((schema, index) => (
-              <script
-                key={index}
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(schema),
-                }}
-              />
+              <JsonLd key={index} data={schema} />
             ))}
             {children}
-          </section>
+          </main>
           <Analytics />
         </Providers>
       </body>

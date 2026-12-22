@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import { Locale, routeMetadata, siteConfig } from "../config/site";
+import {
+  Locale,
+  RouteKey,
+  routeLabels,
+  routeMetadata,
+  siteConfig,
+} from "../config/site";
 import { getNavigationItems } from "../config/navigation";
+import type { Post, PostSummary } from "./blog";
 
-type RouteKey = keyof (typeof routeMetadata)["en"];
+const ogLocales: Record<Locale, string> = { en: "en_US", tr: "tr_TR" };
 
 export function getLocale(lng: string): Locale {
   return lng === "tr" ? "tr" : "en";
@@ -27,11 +34,15 @@ export function buildPageMetadata(lng: string, route: RouteKey): Metadata {
         tr: routeMetadata.tr[route].path,
         "x-default": routeMetadata.en[route].path,
       },
+      types: {
+        "application/rss+xml": `${siteConfig.url}/${locale}/rss.xml`,
+      },
     },
     openGraph: {
       type: "website",
-      locale,
-      siteName: `${siteConfig.name} Portfolio`,
+      locale: ogLocales[locale],
+      alternateLocale: ogLocales[locale === "tr" ? "en" : "tr"],
+      siteName: siteConfig.name,
       title: page.title,
       description: page.description,
       url: canonical,
@@ -40,7 +51,7 @@ export function buildPageMetadata(lng: string, route: RouteKey): Metadata {
           url: "/api/og",
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} portfolio preview`,
+          alt: siteConfig.name,
         },
       ],
     },
@@ -54,6 +65,83 @@ export function buildPageMetadata(lng: string, route: RouteKey): Metadata {
   };
 }
 
+/** hreflang entries, only for the languages a post is published in. */
+export function postLanguages(post: PostSummary): Record<string, string> {
+  const url = (lng: string) => `${siteConfig.url}/${lng}/blog/${post.slug}`;
+  const languages = ["en", "tr"].filter((l) => post.languages.includes(l));
+  return {
+    ...Object.fromEntries(languages.map((l) => [l, url(l)])),
+    "x-default": url(languages[0]),
+  };
+}
+
+export function buildPostMetadata(lng: string, post: Post): Metadata {
+  const locale = getLocale(lng);
+  const path = `/blog/${post.slug}`;
+  const url = `${siteConfig.url}/${locale}${path}`;
+
+  // Images come from the opengraph-image file next to the post page.
+  return {
+    title: post.title,
+    description: post.description,
+    keywords: post.tags,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    alternates: {
+      canonical: post.canonicalLink || url,
+      languages: postLanguages(post),
+      types: {
+        "application/rss+xml": `${siteConfig.url}/${locale}/rss.xml`,
+      },
+    },
+    openGraph: {
+      type: "article",
+      locale: ogLocales[locale],
+      alternateLocale: ogLocales[locale === "tr" ? "en" : "tr"],
+      siteName: siteConfig.name,
+      title: post.title,
+      description: post.description,
+      url,
+      publishedTime: post.published,
+      modifiedTime: post.updated,
+      authors: [siteConfig.url],
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      creator: "@emirongorur",
+    },
+  };
+}
+
+export function buildPostJsonLd(lng: string, post: PostSummary) {
+  const locale = getLocale(lng);
+  const url = `${siteConfig.url}/${locale}/blog/${post.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: locale,
+    keywords: post.tags,
+    image: `${siteConfig.url}/api/og`,
+    author: {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: { "@id": `${siteConfig.url}/#person` },
+  };
+}
+
 export function buildSiteJsonLd(lng: string) {
   const locale = getLocale(lng);
   const navigationItems = getNavigationItems(locale);
@@ -63,10 +151,11 @@ export function buildSiteJsonLd(lng: string) {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
-      name: `${siteConfig.name} Portfolio`,
+      name: siteConfig.name,
+      alternateName: [siteConfig.domain, "Emir Ongorur"],
       url: siteConfig.url,
       inLanguage: locale,
-      description: siteConfig.description,
+      description: routeMetadata[locale].home.description,
       publisher: {
         "@id": `${siteConfig.url}/#person`,
       },
@@ -76,22 +165,28 @@ export function buildSiteJsonLd(lng: string) {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.name,
+      alternateName: "Emir Ongorur",
       url: siteConfig.url,
-      jobTitle: "Computer Engineer",
+      jobTitle:
+        locale === "tr" ? "Bilgisayar Mühendisi" : "Computer Engineer",
+      description: routeMetadata[locale].home.description,
       email: `mailto:${siteConfig.email}`,
       sameAs: [
         siteConfig.social.github,
         siteConfig.social.linkedin,
         siteConfig.social.x,
         siteConfig.social.farcaster,
-        siteConfig.blogUrl,
       ],
       knowsAbout: [
+        "Post-quantum cryptography",
+        "Applied cryptography",
         "Ethereum",
+        "Bitcoin",
         "Blockchain",
+        "Consensus mechanisms",
+        "Formal verification",
+        "Lean 4",
         "Rust",
-        "TypeScript",
-        "Next.js",
         "Distributed systems",
         "Zero-knowledge proofs",
       ],
@@ -100,21 +195,19 @@ export function buildSiteJsonLd(lng: string) {
       "@context": "https://schema.org",
       "@type": "SiteNavigationElement",
       name: navigationItems.map((item) => item.title),
-      url: navigationItems.map((item) =>
-        item.external ? item.href : `${siteConfig.url}${item.href}`,
-      ),
+      url: navigationItems.map((item) => `${siteConfig.url}${item.href}`),
     },
   ];
 }
 
-export function buildBreadcrumbJsonLd(lng: string, route: RouteKey) {
+export function buildBreadcrumbJsonLd(
+  lng: string,
+  route: RouteKey,
+  post?: PostSummary,
+) {
   const locale = getLocale(lng);
   const page = routeMetadata[locale][route];
-  const labels = {
-    home: locale === "tr" ? "Anasayfa" : "Home",
-    about: locale === "tr" ? "Hakkımda" : "About",
-    projects: locale === "tr" ? "Projeler" : "Projects",
-  };
+  const labels = routeLabels[locale];
 
   const elements = [
     {
@@ -131,6 +224,15 @@ export function buildBreadcrumbJsonLd(lng: string, route: RouteKey) {
       position: 2,
       name: labels[route],
       item: `${siteConfig.url}${page.path}`,
+    });
+  }
+
+  if (post) {
+    elements.push({
+      "@type": "ListItem",
+      position: elements.length + 1,
+      name: post.title,
+      item: `${siteConfig.url}${page.path}/${post.slug}`,
     });
   }
 

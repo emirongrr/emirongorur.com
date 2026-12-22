@@ -51,7 +51,7 @@ const FooterSocials: React.FC = () => {
         <a
           id="s_farcaster"
           target="_blank"
-          href="https://warpcast.com/emirongrr"
+          href="https://farcaster.xyz/emirongrr"
           title="Farcaster"
           className="mx-4 my-2 text-gray-200 transition-transform transform hover:scale-125 hover:text-purple-600"
           rel="noopener noreferrer"

@@ -3,10 +3,10 @@ import { siteConfig } from "./config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} | Portfolio`,
+    name: siteConfig.name,
     short_name: siteConfig.name,
     description: siteConfig.description,
-    start_url: "/en",
+    start_url: "/",
     theme_color: "#ffffff",
     background_color: "#ffffff",
     display: "standalone",

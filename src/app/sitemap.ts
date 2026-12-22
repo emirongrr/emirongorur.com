@@ -1,23 +1,49 @@
 import type { MetadataRoute } from "next";
 import { languages } from "./i18n/settings";
 import { routeMetadata, siteConfig, type Locale } from "./config/site";
+import { getAllPosts } from "./lib/blog";
+import { postLanguages } from "./lib/seo";
 
-const lastModified = new Date();
-const routes = Object.keys(routeMetadata.en) as Array<keyof typeof routeMetadata.en>;
+const routes = Object.keys(routeMetadata.en) as Array<
+  keyof typeof routeMetadata.en
+>;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return languages.flatMap((lng) =>
-    routes.map((route) => ({
-      url: `${siteConfig.url}${routeMetadata[lng as Locale][route].path}`,
-      lastModified,
-      changeFrequency: route === "home" ? "weekly" : "monthly",
-      priority: route === "home" ? 1 : 0.8,
-      alternates: {
-        languages: {
-          en: `${siteConfig.url}${routeMetadata.en[route].path}`,
-          tr: `${siteConfig.url}${routeMetadata.tr[route].path}`,
-        },
-      },
-    })),
-  );
+const alternates = (path: string) => ({
+  languages: {
+    en: `${siteConfig.url}/en${path}`,
+    tr: `${siteConfig.url}/tr${path}`,
+    "x-default": `${siteConfig.url}/en${path}`,
+  },
+});
+
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries = languages.map(async (lng) => {
+    const posts = await getAllPosts(lng as Locale);
+
+    // An empty blog index is not worth submitting.
+    const listed = routes.filter((r) => r !== "blog" || posts.length > 0);
+
+    return [
+      ...listed.map((route) => {
+        const { path } = routeMetadata[lng as Locale][route];
+        return {
+          url: `${siteConfig.url}${path}`,
+          // Only claim a modification date where a real one is known.
+          ...(route === "blog" && posts[0]
+            ? { lastModified: posts[0].updated }
+            : {}),
+          alternates: alternates(path.slice(`/${lng}`.length)),
+        };
+      }),
+      ...posts.map((post) => ({
+        url: `${siteConfig.url}/${lng}/blog/${post.slug}`,
+        lastModified: post.updated,
+        alternates: { languages: postLanguages(post) },
+      })),
+    ];
+  });
+
+  return (await Promise.all(entries)).flat();
 }

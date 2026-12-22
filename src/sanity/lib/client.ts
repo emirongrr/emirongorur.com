@@ -20,7 +20,8 @@ export const sanityFetch = async <QueryResponse>({
 }): Promise<QueryResponse> => {
   try {
     const data = await client.fetch<QueryResponse>(query, qParams, {
-      next: { tags },
+      // Studio changes reach the static pages within five minutes.
+      next: { tags, revalidate: 300 },
     });
     return data;
   } catch (error) {

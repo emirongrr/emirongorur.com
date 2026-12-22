@@ -1,24 +1,26 @@
 export const siteConfig = {
   name: "Emir Öngörür",
   domain: "emirongorur.com",
-  url: "https://emirongorur.com",
-  blogUrl: "https://blog.emirongorur.com",
+  // The apex domain redirects to www, so canonical URLs must use www.
+  url: "https://www.emirongorur.com",
+  rawSubdomain: "raw",
+  rawUrl: "https://raw.emirongorur.com",
   email: "info@emirongorur.com",
   description:
-    "Portfolio of Emir Öngörür, a computer engineer, technical writer, and open-source contributor working with Ethereum, distributed systems, Rust, Next.js, and TypeScript.",
+    "Emir Öngörür is a computer engineer and independent researcher working on post-quantum cryptography, Ethereum, Bitcoin, distributed systems and Rust.",
   keywords: [
     "Emir Öngörür",
     "Emir Ongorur",
-    "computer engineer",
-    "software developer",
-    "technical writer",
-    "open-source contributor",
-    "Ethereum",
-    "blockchain",
+    "post-quantum cryptography",
+    "post-quantum blockchain",
+    "post-quantum Ethereum",
+    "Ethereum research",
+    "Bitcoin",
+    "blockchain research and development",
+    "applied cryptography",
+    "formal verification",
+    "Lean 4",
     "Rust",
-    "Next.js",
-    "TypeScript",
-    "Python",
     "distributed systems",
     "zero-knowledge proofs",
   ],
@@ -31,6 +33,7 @@ export const siteConfig = {
 } as const;
 
 export type Locale = "en" | "tr";
+export type RouteKey = "home" | "about" | "projects" | "blog";
 
 export const routeLabels = {
   en: {
@@ -45,49 +48,61 @@ export const routeLabels = {
     projects: "Projeler",
     blog: "Blog",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies Record<Locale, Record<RouteKey, string>>;
 
 export const routeMetadata = {
   en: {
     home: {
-      title: "Emir Öngörür | Computer Engineer and Open-Source Contributor",
+      title: "Emir Öngörür | Post-Quantum & Blockchain Research",
       description: siteConfig.description,
       path: "/en",
     },
     about: {
-      title: "About Emir Öngörür",
+      title: "About Emir Öngörür | Cryptography & Ethereum",
       description:
-        "Learn about Emir Öngörür's engineering background, blockchain work, technical writing, and open-source experience.",
+        "Emir Öngörür researches and builds trust-minimized systems: applied and post-quantum cryptography, blockchain architecture, consensus and formal verification.",
       path: "/en/about",
     },
     projects: {
-      title: "Projects by Emir Öngörür",
+      title: "Projects | Emir Öngörür",
       description:
-        "Explore Emir Öngörür's software, blockchain, Ethereum, Rust, and open-source projects.",
+        "Ethereum, Rust and open-source projects by Emir Öngörür, including contributions to the ethrex Ethereum execution client.",
       path: "/en/projects",
+    },
+    blog: {
+      title: "Blog: Post-Quantum, Ethereum & Bitcoin | Emir Öngörür",
+      description:
+        "Research notes by Emir Öngörür on post-quantum cryptography, Ethereum, Bitcoin, blockchain protocols and formal verification.",
+      path: "/en/blog",
     },
   },
   tr: {
     home: {
-      title: "Emir Öngörür | Bilgisayar Mühendisi ve Açık Kaynak Katkıcısı",
+      title: "Emir Öngörür | Post-Quantum ve Blockchain Araştırmaları",
       description:
-        "Emir Öngörür'ün Ethereum, dağıtık sistemler, Rust, Next.js ve TypeScript odağındaki portfolyosu.",
+        "Emir Öngörür; post-quantum kriptografi, Ethereum, Bitcoin, dağıtık sistemler ve Rust üzerine araştırma ve geliştirme yapan bir bilgisayar mühendisi.",
       path: "/tr",
     },
     about: {
-      title: "Emir Öngörür Hakkında",
+      title: "Emir Öngörür Hakkında | Kriptografi ve Ethereum",
       description:
-        "Emir Öngörür'ün mühendislik geçmişi, blockchain çalışmaları, teknik yazıları ve açık kaynak deneyimi.",
+        "Emir Öngörür; uygulamalı ve post-quantum kriptografi, blockchain mimarisi, konsensüs ve formal doğrulama üzerine araştırıyor ve geliştiriyor.",
       path: "/tr/about",
     },
     projects: {
-      title: "Emir Öngörür Projeleri",
+      title: "Projeler | Emir Öngörür",
       description:
-        "Emir Öngörür'ün yazılım, blockchain, Ethereum, Rust ve açık kaynak projelerini keşfedin.",
+        "Emir Öngörür'ün Ethereum, Rust ve açık kaynak projeleri; ethrex Ethereum istemcisine yaptığı katkılar dahil.",
       path: "/tr/projects",
+    },
+    blog: {
+      title: "Blog: Post-Quantum, Ethereum ve Bitcoin | Emir Öngörür",
+      description:
+        "Emir Öngörür'den post-quantum kriptografi, Ethereum, Bitcoin, blockchain protokolleri ve formal doğrulama üzerine araştırma yazıları.",
+      path: "/tr/blog",
     },
   },
 } satisfies Record<
   Locale,
-  Record<"home" | "about" | "projects", { title: string; description: string; path: string }>
+  Record<RouteKey, { title: string; description: string; path: string }>
 >;

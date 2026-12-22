@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { memo, ReactNode, useEffect, useState } from "react";
+import { memo, ReactNode } from "react";
 import InfiniteLoopSlider from "./InfiniteLoopSlider";
 import { STACKS } from "./stacks";
 
@@ -10,29 +10,30 @@ const Tag = memo(({ icon, title }: { icon: ReactNode; title: string }) => (
   </div>
 ));
 
-Tag.displayName = "";
+Tag.displayName = "Tag";
+
+const skills = Object.entries(STACKS);
+
+// Each row starts at a different skill. The order is fixed so that the list is
+// part of the server-rendered HTML, where search engines can read it.
+const rows = [0, 1, 2].map((row) => {
+  const offset = Math.floor((skills.length / 3) * row);
+  return [...skills.slice(offset), ...skills.slice(0, offset)];
+});
 
 const Skills = () => {
-  const [shuffledSkills, setShuffledSkills] = useState<
-    Array<[string, ReactNode]>
-  >([]);
-
-  useEffect(() => {
-    const skillsArray = Object.entries(STACKS);
-    const shuffledArray = [...skillsArray].sort(() => Math.random() - 0.5);
-    setShuffledSkills(shuffledArray);
-  }, []);
-
-  const sliders = Array.from({ length: 3 }, (_, index) => {
-    const sliderSkills = [...shuffledSkills].sort(() => Math.random() - 0.5);
-    return (
-      <InfiniteLoopSlider key={index} isReverse={index === 1}>
-        {sliderSkills.map(([title, icon], index) => (
-          <Tag key={index} icon={icon} title={title} />
-        ))}
-      </InfiniteLoopSlider>
-    );
-  });
+  const sliders = rows.map((row, index) => (
+    <InfiniteLoopSlider key={index} isReverse={index === 1}>
+      {/* Rendered twice: the loop moves by exactly half the track. */}
+      {[0, 1].map((copy) => (
+        <div key={copy} className="flex" aria-hidden={index > 0 || copy > 0}>
+          {row.map(([title, icon]) => (
+            <Tag key={title} icon={icon} title={title} />
+          ))}
+        </div>
+      ))}
+    </InfiniteLoopSlider>
+  ));
 
   return (
     <div className="space-y-8">

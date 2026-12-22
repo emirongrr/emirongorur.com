@@ -2,6 +2,14 @@
 import { useRouter, usePathname } from "next/navigation";
 import { useState } from "react";
 import { IoLanguage } from "react-icons/io5";
+import { cookieName } from "../../i18n/settings";
+
+// Read by src/proxy.ts to pick the language for URLs without a locale.
+const rememberLanguage = (language: string) => {
+  document.cookie = `${cookieName}=${language}; path=/; max-age=31536000; SameSite=Lax`;
+};
+
+const labels: Record<string, string> = { en: "English", tr: "Türkçe" };
 
 interface LanguageSwitcherProps {
   languages: string[];
@@ -19,8 +27,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const handleLanguageChange = (language: string) => {
-    const newPath = `/${language}${pathname.replace(`/${currentLocale}`, "")}`;
-    console.log(newPath);
+    const newPath = `/${language}${pathname.slice(`/${currentLocale}`.length)}`;
+    rememberLanguage(language);
     router.replace(newPath);
     setIsOpen(false);
   };
@@ -29,7 +37,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     <div className=" relative inline-block text-left">
       <button
         onClick={toggleMenu}
-        aria-label="Language switcher"
+        aria-label={currentLocale === "tr" ? "Dil seçimi" : "Language"}
         aria-haspopup="true"
         aria-expanded={isOpen ? "true" : "false"}
         className="inline-flex justify-center w-full rounded-md border text-zinc-400 dark:border-zinc-800 border-gray-300 shadow-sm px-4 py-2 dark:bg-black text-lg font-medium hover:bg-gray-50 focus:outline-none"
@@ -37,7 +45,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <IoLanguage />
       </button>
       {isOpen && (
-        <div className="absolute right-0 w-36 rounded-md shadow-lg dark:bg-black ring-1 ring-black ring-opacity-5 focus:outline-none">
+        <div className="absolute right-0 w-36 rounded-md shadow-lg bg-white dark:bg-black ring-1 ring-black ring-opacity-5 focus:outline-none">
           <div className="py-1">
             {languages.map((language) => (
               <button
@@ -46,11 +54,11 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 className={`block px-4 py-2 text-sm w-full text-left ${
                   language === currentLocale
                     ? "bg-zinc-700 text-zinc-300"
-                    : "text-white hover:bg-zinc-800"
+                    : "text-zinc-700 hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800"
                 }`}
-                aria-label={`Switch to ${language.toUpperCase()}`}
+                lang={language}
               >
-                {language.toUpperCase()}
+                {labels[language] ?? language.toUpperCase()}
               </button>
             ))}
           </div>

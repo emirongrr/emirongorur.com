@@ -1,7 +1,9 @@
 import {
+  BiAtom,
   BiCodeAlt,
   BiGitBranch,
   BiLockAlt,
+  BiMath,
   BiNetworkChart,
   BiShieldQuarter,
 } from "react-icons/bi";
@@ -9,9 +11,7 @@ import {
   SiBitcoin,
   SiDocker,
   SiEthereum,
-  SiGraphql,
   SiPython,
-  SiReact,
   SiRust,
   SiSolidity,
   SiTypescript,
@@ -32,10 +32,17 @@ export const STACKS: stacksProps = {
   "Applied Cryptography": (
     <BiLockAlt size={iconSize} className="text-emerald-400" />
   ),
+  "Post-Quantum Cryptography": (
+    <BiAtom size={iconSize} className="text-fuchsia-400" />
+  ),
   "Zero-Knowledge Proofs": (
     <BiShieldQuarter size={iconSize} className="text-purple-400" />
   ),
   "Formal Verification": <BiCodeAlt size={iconSize} className="text-sky-400" />,
+  "Lean 4": <BiMath size={iconSize} className="text-sky-300" />,
+  "Formal Specification": (
+    <BiMath size={iconSize} className="text-teal-400" />
+  ),
   "Distributed Systems": (
     <BiNetworkChart size={iconSize} className="text-cyan-300" />
   ),
@@ -58,7 +65,5 @@ export const STACKS: stacksProps = {
   EVM: <SiEthereum size={iconSize} className="text-indigo-300" />,
   "Smart Contracts": <SiSolidity size={iconSize} className="text-zinc-400" />,
   TypeScript: <SiTypescript size={iconSize} className="text-blue-400" />,
-  "React.js": <SiReact size={iconSize} className="text-sky-500" />,
   Docker: <SiDocker size={iconSize} className="text-blue-400" />,
-  GraphQL: <SiGraphql size={iconSize} className="text-pink-600" />,
 };

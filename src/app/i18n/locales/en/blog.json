@@ -1,0 +1,13 @@
+{
+  "title": "Blog",
+  "intro": "Research notes on post-quantum cryptography, Ethereum, Bitcoin and formal verification.",
+  "empty": "New posts are coming soon.",
+  "minutes": "min read",
+  "contents": "Contents",
+  "updated": "Updated",
+  "back": "All posts",
+  "raw": "Text-only version",
+  "notFoundTitle": "Page not found",
+  "notFoundText": "This page does not exist or has been moved.",
+  "home": "Go to the home page"
+}
