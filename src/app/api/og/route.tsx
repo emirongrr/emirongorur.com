@@ -58,7 +58,7 @@ export async function GET() {
             lineHeight: 1.4,
           }}
         >
-          Emir Öngörür. Portfolio.
+          Emir Öngörür. Post-quantum, Ethereum, Bitcoin.
         </div>
       </div>
     ),

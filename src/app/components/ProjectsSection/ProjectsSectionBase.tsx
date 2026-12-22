@@ -1,12 +1,6 @@
 import Image from "next/image";
-import { sanityFetch } from "../../../sanity/lib/client";
-import { ProjectType } from "../../types";
-import { projectsQuery } from "../../../sanity/lib/sanity.query";
+import { getFeaturedProjects } from "../../lib/projects";
 import { Slide } from "@components/Animation/Slide";
-
-const portfolioUrl = "https://emirongorur.com?ref=emirongorur.com";
-const ethrexUrl =
-  "https://github.com/lambdaclass/ethrex/commits/main/?author=emirongrr";
 
 const ProjectsSectionBase = async ({
   title,
@@ -23,35 +17,10 @@ const ProjectsSectionBase = async ({
 }) => {
   const Heading = headingLevel;
   const ProjectHeading = headingLevel === "h1" ? "h2" : "h3";
-  const projects: ProjectType[] = await sanityFetch({
-    query: projectsQuery,
-    tags: ["project"],
+  const featuredProjects = await getFeaturedProjects({
+    portfolio: portfolioDescription,
+    ethrex: ethrexDescription,
   });
-  const featuredProjects = projects
-    .map((project) => {
-      const normalizedName = project.name.toLowerCase();
-
-      if (normalizedName.includes("portfolio")) {
-        return {
-          ...project,
-          href: portfolioUrl,
-          tagline: portfolioDescription,
-        };
-      }
-
-      if (normalizedName.includes("ethereum rust execution client")) {
-        return {
-          ...project,
-          href: ethrexUrl,
-          tagline: ethrexDescription,
-        };
-      }
-
-      return null;
-    })
-    .filter((project): project is ProjectType & { href: string } =>
-      Boolean(project),
-    );
 
   return (
     <section id="projects"> 
@@ -100,9 +69,7 @@ const ProjectsSectionBase = async ({
                     </a>
                   ))}
                 </section>
-              ) : (
-                <div>Empty state</div>
-              )}
+              ) : null}
             </Slide>
           </div>
         </div>

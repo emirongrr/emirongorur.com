@@ -19,7 +19,7 @@ const NavbarBase = ({ lng }: { lng: string }) => {
             src={Logo}
             width={35}
             height={35}
-            alt="logo"
+            alt={lng === "tr" ? "Anasayfa" : "Home"}
             className="dark:bg-white"
           />
         </Link>
@@ -28,23 +28,12 @@ const NavbarBase = ({ lng }: { lng: string }) => {
           <ul className="flex items-center gap-x-8">
             {data.map((link, id) => (
               <li key={id}>
-                {link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-incognito dark:text-white text-black dark:hover:text-zinc-600 hover:text-zinc-900 duration-300 text-base"
-                  >
-                    {link.title}
-                  </a>
-                ) : (
-                  <Link
+                <Link
                     href={link.href}
                     className="font-incognito dark:text-white text-black dark:hover:text-zinc-600 hover:text-zinc-900 duration-300 text-base"
                   >
                     {link.title}
                   </Link>
-                )}
               </li>
             ))}
           </ul>
@@ -52,7 +41,7 @@ const NavbarBase = ({ lng }: { lng: string }) => {
 
         <div className="flex items-center justify-end gap-x-4">
           <LanguageSwitcher languages={uniqueLanguages} currentLocale={lng} />
-          <Theme />
+          <Theme lng={lng} />
           <MobileMenu lng={lng} />
         </div>
       </div>

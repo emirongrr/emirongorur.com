@@ -15,7 +15,7 @@ export const AboutMeSection = async ({
     <AboutMeSectionBase
       title={t("aboutTitle")}
       content={t("aboutContent")}
-      viewResume={t("viewResume")}
+      resumeNotice={t("resumeNotice")}
       technologiesSkills={t("technologiesSkills")}
       headingLevel={headingLevel}
     />

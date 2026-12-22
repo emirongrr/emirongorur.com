@@ -17,6 +17,7 @@ const config: Config = {
         effect: "effect 60s ease infinite",
         glitch: "glitch 3s ease-in reverse infinite",
         "looping-tag": "loop 100s linear infinite",
+        "slide-in": "slide-in 0.3s ease-in-out backwards",
         "bg-animation": "background-color 0.4s ease;",
       },
       keyframes: {
@@ -45,6 +46,9 @@ const config: Config = {
             textShadow:
               "-2px 0 0 #fdff2a, -4px 0 0 #df4a42, 2px 0 0 #91fcfe, 4px 0 0 #4405fc",
           },
+        },
+        "slide-in": {
+          from: { transform: "translateY(10px)" },
         },
         loop: {
           "0%": { transform: "translateX(0)" },

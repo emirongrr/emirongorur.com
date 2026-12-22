@@ -1,3 +1,4 @@
+import { JsonLd } from "@components/JsonLd";
 import { AboutMeSection } from "@components/AboutMeSection";
 import { languages, fallbackLng } from "../../i18n/settings";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "../../lib/seo";
@@ -24,12 +25,7 @@ export default async function About({
 
   return (
     <section className="min-h-3xl">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbJsonLd),
-        }}
-      />
+      <JsonLd data={breadcrumbJsonLd} />
       <AboutMeSection lng={lng} headingLevel="h1" />
     </section>
   );

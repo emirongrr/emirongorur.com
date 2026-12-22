@@ -15,7 +15,7 @@ import {
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-const EthereumLogo: React.FC = () => {
+const EthereumLogo = ({ label }: { label: string }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -84,8 +84,13 @@ const EthereumLogo: React.FC = () => {
     const ethMesh = new Mesh(geometry, material);
     scene.add(ethMesh);
 
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let frameId = 0;
+
     const animate = () => {
-      requestAnimationFrame(animate);
+      if (!reduceMotion) frameId = requestAnimationFrame(animate);
 
       const elapsedTime = clock.getElapsedTime();
       ethMesh.position.y = Math.sin(elapsedTime) * 0.5;
@@ -101,18 +106,30 @@ const EthereumLogo: React.FC = () => {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
+        renderer.render(scene, camera);
       }
     };
 
     window.addEventListener("resize", handleResize);
 
     return () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       currentMountRef.removeChild(renderer.domElement);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, []);
 
-  return <div ref={mountRef} style={{ width: "100%", height: "100%" }} />;
+  return (
+    <div
+      ref={mountRef}
+      role="img"
+      aria-label={label}
+      style={{ width: "100%", height: "100%" }}
+    />
+  );
 };
 
 export default EthereumLogo;

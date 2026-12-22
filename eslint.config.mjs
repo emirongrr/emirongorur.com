@@ -7,8 +7,8 @@ const eslintConfig = [
   {
     rules: {
       "react-hooks/rules-of-hooks": "off",
-      // The skills marquee shuffles on mount on purpose, to keep the server
-      // and client markup identical until hydration.
+      // The theme button waits for mount on purpose, to keep the server and
+      // client markup identical until hydration.
       "react-hooks/set-state-in-effect": "off",
     },
   },
