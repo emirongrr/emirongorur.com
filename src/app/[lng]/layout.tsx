@@ -1,7 +1,7 @@
 import { Navbar } from "@components/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@components/ThemeProvider";
 import { Inter } from "next/font/google";
 import { getDictionary } from "../../lib/i18n";
 import { getLocale } from "../../lib/locale";
@@ -52,7 +52,7 @@ export default async function RootLayout({
       <body
         className={`${inter.className} bg-white text-zinc-700 dark:bg-zinc-900 dark:text-white`}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark">
+        <ThemeProvider>
           <Navbar locale={locale} t={getDictionary(locale)} />
           {children}
         </ThemeProvider>
