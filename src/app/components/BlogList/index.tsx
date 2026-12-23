@@ -27,8 +27,14 @@ export const BlogList = async ({
         <Heading className="font-semibold tracking-tight sm:text-5xl text-3xl">
           {t("title")}
         </Heading>
-        <p className="mt-6 dark:text-zinc-300 text-zinc-600">{t("intro")}</p>
-        {posts.length === 0 ? <p className="mt-10">{t("empty")}</p> : null}
+        <p className="mt-6 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-300">
+          {t("intro")}
+        </p>
+        {posts.length === 0 ? (
+          <p className="mt-10 max-w-3xl rounded-lg bg-zinc-50 p-6 leading-relaxed text-zinc-600 dark:bg-[#080808] dark:text-zinc-300">
+            {t("empty")}
+          </p>
+        ) : null}
         <ul className="mt-10 max-w-3xl divide-y divide-zinc-200 dark:divide-zinc-800">
           {posts.map((post) => (
             <li

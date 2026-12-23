@@ -70,9 +70,9 @@ export const routeMetadata = {
       path: "/en/projects",
     },
     blog: {
-      title: "Blog: Post-Quantum, Ethereum & Bitcoin | Emir Öngörür",
+      title: "Blog: Ideas, Notes & Explanations | Emir Öngörür",
       description:
-        "Research notes by Emir Öngörür on post-quantum cryptography, Ethereum, Bitcoin, blockchain protocols and formal verification.",
+        "Emir Öngörür's blog: ideas, lessons learned and clear explanations, from cryptography, Ethereum and software to anything else worth writing about.",
       path: "/en/blog",
     },
   },
@@ -96,9 +96,9 @@ export const routeMetadata = {
       path: "/tr/projects",
     },
     blog: {
-      title: "Blog: Post-Quantum, Ethereum ve Bitcoin | Emir Öngörür",
+      title: "Blog: Fikirler, Notlar ve Yazılar | Emir Öngörür",
       description:
-        "Emir Öngörür'den post-quantum kriptografi, Ethereum, Bitcoin, blockchain protokolleri ve formal doğrulama üzerine araştırma yazıları.",
+        "Emir Öngörür'ün blogu: fikirler, öğrendiklerim ve bilgilendirici yazılar. Kriptografi, Ethereum ve yazılımdan aklıma takılan her konuya.",
       path: "/tr/blog",
     },
   },
