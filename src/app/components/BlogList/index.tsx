@@ -20,22 +20,27 @@ export const BlogList = async ({
 
   const Heading = headingLevel;
   const PostHeading = headingLevel === "h1" ? "h2" : "h3";
+  // The blog page shares the background and spacing of the projects page.
+  const layout =
+    headingLevel === "h1"
+      ? "min-h-screen pb-24 pt-40 dark:[background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"
+      : "bg-white py-24 dark:bg-black";
 
   return (
-    <section id="blog" className="bg-white dark:bg-black">
-      <div className="mx-auto w-full max-w-3xl px-6 py-24 lg:max-w-7xl">
-        <Heading className="font-semibold tracking-tight sm:text-5xl text-3xl">
+    <section id="blog" className={layout}>
+      <div className="mx-auto w-full max-w-3xl px-6 lg:max-w-7xl">
+        <Heading className="text-3xl font-semibold tracking-tight sm:text-5xl lg:leading-[3.7rem]">
           {t("title")}
         </Heading>
-        <p className="mt-6 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-300">
+        <p className="mt-6 max-w-5xl leading-relaxed text-zinc-600 dark:text-zinc-300">
           {t("intro")}
         </p>
         {posts.length === 0 ? (
-          <p className="mt-10 max-w-3xl rounded-lg bg-zinc-50 p-6 leading-relaxed text-zinc-600 dark:bg-[#080808] dark:text-zinc-300">
+          <p className="mt-6 max-w-5xl rounded-lg bg-zinc-50 p-6 leading-relaxed text-zinc-600 dark:bg-[#080808] dark:text-zinc-300">
             {t("empty")}
           </p>
         ) : null}
-        <ul className="mt-10 max-w-3xl divide-y divide-zinc-200 dark:divide-zinc-800">
+        <ul className="mt-6 max-w-5xl divide-y divide-zinc-200 dark:divide-zinc-800">
           {posts.map((post) => (
             <li
               key={post.slug}

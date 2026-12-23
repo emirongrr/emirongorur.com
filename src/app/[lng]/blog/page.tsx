@@ -16,7 +16,7 @@ export default async function Blog({ params }: Props) {
   const lng = getLocale((await params).lng);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="bg-white dark:bg-black">
       <JsonLd data={buildBreadcrumbJsonLd(lng, "blog")} />
       <BlogList lng={lng} headingLevel="h1" />
     </div>
