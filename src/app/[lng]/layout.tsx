@@ -1,164 +1,62 @@
-import { dir } from "i18next";
-import { languages, fallbackLng } from "../i18n/settings";
 import { Navbar } from "@components/Navbar";
-import { Inter } from "next/font/google";
-import { Providers } from "../provider";
 import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
+import { Inter } from "next/font/google";
+import { getDictionary } from "../../lib/i18n";
+import { getLocale } from "../../lib/locale";
+import { locales, site } from "../../lib/site";
 import "./globals.css";
-import { Metadata } from "next";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--inter",
-});
+const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap" });
 
-interface RootLayoutProps {
-  children: React.ReactNode;
-  params: Promise<{
-    lng: string;
-  }>;
+type Props = { params: Promise<{ lng: string }> };
+
+// Published changes appear within five minutes.
+export const revalidate = 300;
+
+export const generateStaticParams = () => locales.map((lng) => ({ lng }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = getLocale((await params).lng);
+  const { title, description } = getDictionary(locale);
+
+  return {
+    metadataBase: new URL(site.url),
+    title,
+    description,
+    authors: [{ name: site.name, url: site.mainUrl }],
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { en: "/en", tr: "/tr", "x-default": "/en" },
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}`,
+      siteName: title,
+      images: [{ url: site.fallbackCover, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", creator: "@emirongorur" },
+  };
 }
-const webpageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Emir Öngörür Blog | Computer engineer, technical writer & open-source contributor",
-  description:
-    "An experienced software developer passionate about learning and building open-source software. I love the Ethereum ecosystem, distributed systems, math, cryptography, compilers design, philosophy, finance, and economy.",
-  url: "https://blog.emirongorur.com",
-  mainEntityOfPage: "https://blog.emirongorur.com",
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Portfolio",
-      item: "https://blog.emirongorur.com",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Blog",
-      item: "https://www.emirongorur.com",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Github",
-      item: "https://github.com/emirongrr",
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      name: "x",
-      item: "https://x.com/emirongorur",
-    },
-  ],
-};
-
-export async function generateStaticParams() {
-  return languages.map((lng) => ({ lng }));
-}
-export const metadata: Metadata = {
-  title: "Emir Öngörür | Blog",
-  authors: [{ name: "Emir Öngörür" }],
-  creator: "Emir Öngörür",
-  publisher: "Emir Öngörür",
-  description:
-    "Discover Emir Öngörür's blog projects, skills, and experience in software development.",
-  openGraph: {
-    title: "Emir Öngörür | Blog",
-    description:
-      "Discover Emir Öngörür's blog projects, skills, and experience in software development.",
-    url: "https://blog.emirongorur.com",
-    images: [
-      {
-        url: "https://blog.emirongorur.com/api/og",
-        alt: "Emir Öngörür. Blog.",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  generator: "Next.js",
-  referrer: "origin-when-cross-origin",
-  keywords: [
-    "emir öngörür",
-    "emir öngörür blog",
-    "emirongrr",
-    "code",
-    "javascript",
-    "react",
-    "next.js",
-    "web dev",
-    "python",
-    "rust",
-    "go",
-    "blockchain",
-    "ethereum",
-    "open-source",
-    "technical writer",
-    "blog",
-  ],
-  twitter: {
-    card: "summary_large_image",
-    title: "Emir Öngörür | Blog",
-    description:
-      "Discover Emir Öngörür's blog projects, skills, and experience in software development.",
-    images: ["https://blog.emirongorur.com/api/og"],
-  },
-  metadataBase: new URL("https://blog.emirongorur.com"),
-  alternates: {
-    canonical: "https://blog.emirongorur.com/",
-    languages: {
-      en: "/en",
-      tr: "/tr",
-    },
-  },
-  other: {
-    "apple-mobile-web-app-title": "Emir Öngörür | Blog",
-  },
-};
 
 export default async function RootLayout({
   children,
   params,
-}: RootLayoutProps) {
-  let { lng } = await params;
-  if (languages.indexOf(lng) < 0) lng = fallbackLng;
+}: Props & { children: React.ReactNode }) {
+  const locale = getLocale((await params).lng);
 
   return (
-    <html id="home" className="dark" lang={lng} dir={dir(lng)}>
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-      </head>
+    <html lang={locale} className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.className}  dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
+        className={`${inter.className} bg-white text-zinc-700 dark:bg-zinc-900 dark:text-white`}
       >
-        <Providers>
-          <Navbar lng={lng} />{" "}
-          <section>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(webpageSchema),
-              }}
-            />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(breadcrumbSchema),
-              }}
-            />
-          </section>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <Navbar locale={locale} t={getDictionary(locale)} />
           {children}
-          <Analytics />
-        </Providers>
+        </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

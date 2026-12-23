@@ -18,7 +18,7 @@
       }
     ],
     "paths": {
-      "@components/*": ["./src/app/components/*"]
+      "@components/*": ["./src/components/*"]
     },
     "target": "ES2017"
   },
@@ -27,9 +27,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/app/components/GradientBackground",
-    "src/app/components/LandingSection",
-    "src/app/middleware.js",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
