@@ -1,12 +1,14 @@
 import { defineField, defineType } from "sanity";
 import { BiBookOpen } from "react-icons/bi";
 import Author from "./authorType";
+import { PostInput } from "../PostInput";
 
 export default defineType({
   name: "Post",
   title: "Blog Posts",
   type: "document",
   icon: BiBookOpen,
+  components: { input: PostInput },
   fields: [
     defineField({
       name: "languange",

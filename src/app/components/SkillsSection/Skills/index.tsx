@@ -1,4 +1,3 @@
-import styled from "@emotion/styled";
 import { memo, ReactNode } from "react";
 import InfiniteLoopSlider from "./InfiniteLoopSlider";
 import { STACKS } from "./stacks";
@@ -14,50 +13,29 @@ Tag.displayName = "Tag";
 
 const skills = Object.entries(STACKS);
 
-// Each row starts at a different skill. The order is fixed so that the list is
-// part of the server-rendered HTML, where search engines can read it.
-const rows = [0, 1, 2].map((row) => {
-  const offset = Math.floor((skills.length / 3) * row);
-  return [...skills.slice(offset), ...skills.slice(0, offset)];
-});
+// Every skill appears in one row. The order is fixed so that the list is part
+// of the server-rendered HTML, where search engines can read it.
+// Dealing them out one by one keeps the rows about equally long.
+const rows = [0, 1, 2].map((row) =>
+  skills.filter((_, index) => index % 3 === row),
+);
 
-const Skills = () => {
-  const sliders = rows.map((row, index) => (
-    <InfiniteLoopSlider key={index} isReverse={index === 1}>
-      {/* Rendered twice: the loop moves by exactly half the track. */}
-      {[0, 1].map((copy) => (
-        <div key={copy} className="flex" aria-hidden={index > 0 || copy > 0}>
-          {row.map(([title, icon]) => (
-            <Tag key={title} icon={icon} title={title} />
-          ))}
-        </div>
-      ))}
-    </InfiniteLoopSlider>
-  ));
-
-  return (
-    <div className="space-y-8">
-      <div className="flex w-full">
-        <div className="relative flex w-full flex-col justify-start gap-y-4 overflow-hidden py-2">
-          {sliders}
-          <StyledFade className="fade hidden dark:flex" />
-        </div>
-      </div>
-    </div>
-  );
-};
+const Skills = () => (
+  // The mask fades the edges in both themes, without a layer on top of the rows.
+  <div className="flex w-full flex-col gap-y-4 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    {rows.map((row, index) => (
+      <InfiniteLoopSlider key={index} isReverse={index === 1}>
+        {/* The loop moves by half the track, which is two of the four copies. */}
+        {[0, 1, 2, 3].map((copy) => (
+          <div key={copy} className="flex shrink-0" aria-hidden={copy > 0}>
+            {row.map(([title, icon]) => (
+              <Tag key={title} icon={icon} title={title} />
+            ))}
+          </div>
+        ))}
+      </InfiniteLoopSlider>
+    ))}
+  </div>
+);
 
 export default Skills;
-
-const StyledFade = styled.div`
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #000,
-    transparent 10%,
-    transparent 90%,
-    #000
-  );
-  position: absolute;
-  inset: 0;
-`;

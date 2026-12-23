@@ -30,6 +30,7 @@ const postFields = groq`
   "updated": _updatedAt,
   "tags": coalesce(tags, []),
   "words": length(string::split(pt::text(body), " ")),
+  "cover": coverImage,
   "languages": *[${publishedPost} && slug.current == ^.slug.current].languange`;
 
 export const postsQuery = groq`*[${publishedPost} && languange == $lang] | order(coalesce(date, _createdAt) desc){${postFields}
@@ -39,9 +40,5 @@ export const postSlugsQuery = groq`array::unique(*[${publishedPost}].slug.curren
 
 export const singlePostQuery = groq`*[${publishedPost} && languange == $lang && slug.current == $slug][0]{${postFields},
   canonicalLink,
-  "cover": coverImage{"url": asset->url, alt},
-  body[]{
-    ...,
-    _type == "image" => {"url": asset->url}
-  }
+  body
 }`;

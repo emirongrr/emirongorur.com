@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "preview": "node scripts/preview/index.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

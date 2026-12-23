@@ -1,10 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CoverImage } from "@components/CoverImage";
 import { JsonLd } from "@components/JsonLd";
 import { siteConfig } from "../../../config/site";
 import { useTranslation } from "../../../i18n";
 import {
+  POST_IMAGE_SIZES,
   formatDate,
   getPost,
   getPostSlugs,
@@ -78,16 +79,12 @@ export default async function BlogPost({ params }: Props) {
             ) : null}
           </p>
         </header>
-        {post.cover?.url ? (
-          <Image
-            src={post.cover.url}
-            alt={post.cover.alt || ""}
-            width={1200}
-            height={750}
-            priority
-            className="mt-10 h-auto w-full rounded-lg"
-          />
-        ) : null}
+        <CoverImage
+          image={post.cover}
+          sizes={POST_IMAGE_SIZES}
+          priority
+          className="mt-10 h-auto w-full rounded-lg"
+        />
         {toc.length > 0 ? (
           <nav
             aria-label={t("contents")}

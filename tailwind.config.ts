@@ -16,7 +16,7 @@ const config: Config = {
       animation: {
         effect: "effect 60s ease infinite",
         glitch: "glitch 3s ease-in reverse infinite",
-        "looping-tag": "loop 100s linear infinite",
+        "looping-tag": "loop 66s linear infinite",
         "slide-in": "slide-in 0.3s ease-in-out backwards",
         "bg-animation": "background-color 0.4s ease;",
       },

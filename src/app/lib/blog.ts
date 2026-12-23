@@ -7,6 +7,7 @@ import {
 } from "@portabletext/to-html";
 import type { PortableTextBlock } from "sanity";
 import { sanityFetch } from "../../sanity/lib/client";
+import { imageAttributes, type SanityImage } from "../../sanity/lib/image";
 import {
   postSlugsQuery,
   postsQuery,
@@ -23,12 +24,12 @@ export type PostSummary = {
   updated: string;
   tags: string[];
   words: number | null;
+  cover: SanityImage | null;
   languages: string[];
 };
 
 export type Post = PostSummary & {
   canonicalLink: string | null;
-  cover: { url: string | null; alt: string | null } | null;
   body: PortableTextBlock[] | null;
 };
 
@@ -78,12 +79,28 @@ const blockText = (block: unknown) =>
 export const getToc = (post: Post) =>
   (post.body ?? [])
     .filter((block) => block.style === "h2")
-    .map((block) => ({ id: slugify(blockText(block)), text: blockText(block) }));
+    .map((block) => ({
+      id: slugify(blockText(block)),
+      text: blockText(block),
+    }));
 
 const link = (href: string, label: string) =>
   uriLooksSafe(href)
     ? `<a href="${escapeHTML(href)}" rel="noopener">${label}</a>`
     : label;
+
+/** Width of the text column on a post page. */
+export const POST_IMAGE_SIZES = "(min-width: 768px) 720px, calc(100vw - 3rem)";
+
+function renderImage(image: SanityImage) {
+  const attributes = imageAttributes(image, { sizes: POST_IMAGE_SIZES });
+  if (!attributes) return "";
+  const { srcSet, ...rest } = attributes;
+  return Object.entries({ ...rest, srcset: srcSet, loading: "lazy" })
+    .filter(([, value]) => value !== undefined)
+    .map(([name, value]) => `${name}="${escapeHTML(String(value))}"`)
+    .join(" ");
+}
 
 /** Renders a post body to HTML. All text from the CMS is escaped. */
 export function renderBody(post: Post, options: { images: boolean }) {
@@ -101,11 +118,11 @@ export function renderBody(post: Post, options: { images: boolean }) {
       image: ({ value }) => {
         const alt = escapeHTML(value.alt ?? "");
         const caption = escapeHTML(value.caption ?? "");
-        if (!options.images || !value.url) {
+        const attributes = options.images ? renderImage(value) : "";
+        if (!attributes) {
           return caption || alt ? `<p><em>${caption || alt}</em></p>` : "";
         }
-        const src = escapeHTML(`${value.url}?w=1400&fit=max&auto=format`);
-        return `<figure><img src="${src}" alt="${alt}" loading="lazy">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+        return `<figure><img ${attributes}>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
       },
       code: ({ value }) =>
         `<pre tabindex="0"><code>${escapeHTML(value.code ?? "")}</code></pre>`,

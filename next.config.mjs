@@ -23,6 +23,7 @@ const nextConfig = {
   },
   trailingSlash: false,
   poweredByHeader: false,
+  agentRules: false,
   productionBrowserSourceMaps: false,
   async headers() {
     return [

@@ -7,6 +7,7 @@ import {
   siteConfig,
 } from "../config/site";
 import { getNavigationItems } from "../config/navigation";
+import { imageAttributes } from "../../sanity/lib/image";
 import type { Post, PostSummary } from "./blog";
 
 const ogLocales: Record<Locale, string> = { en: "en_US", tr: "tr_TR" };
@@ -131,7 +132,9 @@ export function buildPostJsonLd(lng: string, post: PostSummary) {
     dateModified: post.updated,
     inLanguage: locale,
     keywords: post.tags,
-    image: `${siteConfig.url}/api/og`,
+    image:
+      imageAttributes(post.cover, { sizes: "100vw" })?.src ??
+      `${siteConfig.url}/api/og`,
     author: {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
@@ -167,8 +170,7 @@ export function buildSiteJsonLd(lng: string) {
       name: siteConfig.name,
       alternateName: "Emir Ongorur",
       url: siteConfig.url,
-      jobTitle:
-        locale === "tr" ? "Bilgisayar Mühendisi" : "Computer Engineer",
+      jobTitle: locale === "tr" ? "Bilgisayar Mühendisi" : "Computer Engineer",
       description: routeMetadata[locale].home.description,
       email: `mailto:${siteConfig.email}`,
       sameAs: [

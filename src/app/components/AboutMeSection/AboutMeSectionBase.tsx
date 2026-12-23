@@ -40,7 +40,6 @@ const AboutMeSectionBase = ({
                     src={"/assets/80769968.png"}
                     width={500}
                     height={500}
-                    quality={100}
                     alt="Emir Öngörür"
                     loading="lazy"
                   />
