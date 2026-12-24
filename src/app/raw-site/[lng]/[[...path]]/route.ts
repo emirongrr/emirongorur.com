@@ -124,6 +124,9 @@ export async function GET(
   { params }: { params: Promise<{ lng: string; path?: string[] }> },
 ) {
   const { lng, path = [] } = await params;
+  if (!languages.includes(lng)) {
+    return new Response("Not found", { status: 404 });
+  }
   const locale: Locale = lng === "tr" ? "tr" : "en";
 
   if (path.length === 0) {

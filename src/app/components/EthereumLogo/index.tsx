@@ -33,7 +33,14 @@ const EthereumLogo = ({ label }: { label: string }) => {
     );
     camera.position.set(0, 0, 10);
 
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: WebGLRenderer;
+    try {
+      renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // No WebGL (old device, blocked GPU): the page works without the logo.
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(currentMountRef.clientWidth, currentMountRef.clientHeight);
     currentMountRef.appendChild(renderer.domElement);
 
@@ -89,15 +96,24 @@ const EthereumLogo = ({ label }: { label: string }) => {
     ).matches;
     let frameId = 0;
 
-    const animate = () => {
-      if (!reduceMotion) frameId = requestAnimationFrame(animate);
-
+    const draw = () => {
       const elapsedTime = clock.getElapsedTime();
       ethMesh.position.y = Math.sin(elapsedTime) * 0.5;
 
       renderer.render(scene, camera);
     };
-    animate();
+    const animate = () => {
+      frameId = requestAnimationFrame(animate);
+      draw();
+    };
+    draw();
+
+    // Only animate while the logo is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frameId);
+      if (entry.isIntersecting && !reduceMotion) animate();
+    });
+    observer.observe(currentMountRef);
 
     const handleResize = () => {
       if (currentMountRef) {
@@ -113,6 +129,7 @@ const EthereumLogo = ({ label }: { label: string }) => {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       currentMountRef.removeChild(renderer.domElement);

@@ -2,33 +2,25 @@
 import { useTheme } from "next-themes";
 import SunIcon from "../../assets/icons/sun";
 import MoonIcon from "../../assets/icons/moon";
-import { useEffect, useState } from "react";
 
 export default function Theme({ lng }: { lng: string }) {
-  const { systemTheme, theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  const currentTheme = theme === "system" ? systemTheme : theme;
-
-  function toggleTheme() {
-    return currentTheme === "light" ? setTheme("dark") : setTheme("light");
-  }
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
-      onClick={toggleTheme}
-      className={`dark:text-primary-color text-zinc-500 border dark:border-zinc-800 border-zinc-200 rounded-full p-2 duration-300 transition-transform group: ${
-        currentTheme === "light" ? "-rotate-180" : "rotate-0"
-      }`}
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
+      className="-rotate-180 rounded-full border border-zinc-200 p-2 text-zinc-500 transition-transform duration-300 dark:rotate-0 dark:border-zinc-800"
       aria-label={lng === "tr" ? "Temayı değiştir" : "Toggle theme"}
     >
-      {currentTheme === "light" ? <SunIcon /> : <MoonIcon />}
+      {/* CSS picks the icon, so the button is in the first HTML and the
+          navbar does not shift when JavaScript loads. */}
+      <span className="dark:hidden">
+        <SunIcon />
+      </span>
+      <span className="hidden dark:inline">
+        <MoonIcon />
+      </span>
     </button>
   );
 }

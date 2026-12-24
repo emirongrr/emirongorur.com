@@ -1,27 +1,15 @@
-import styled from "@emotion/styled";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
-interface InfiniteLoopSliderProps {
-  children: ReactNode;
-  isReverse?: boolean;
-}
+type Props = { children: ReactNode; isReverse?: boolean };
 
-const InfiniteLoopSlider = ({
-  children,
-  isReverse = false,
-}: InfiniteLoopSliderProps) => {
-  return (
-    <StyledSlider
-      className="flex w-fit animate-looping-tag"
-      isReverse={isReverse}
-    >
-      {children}
-    </StyledSlider>
-  );
-};
+const InfiniteLoopSlider = ({ children, isReverse = false }: Props) => (
+  <div
+    className={`flex w-fit animate-looping-tag ${
+      isReverse ? "[animation-direction:reverse]" : ""
+    }`}
+  >
+    {children}
+  </div>
+);
 
 export default InfiniteLoopSlider;
-
-const StyledSlider = styled.div<{ isReverse: boolean }>`
-  animation-direction: ${({ isReverse }) => (isReverse ? "reverse" : "normal")};
-`;

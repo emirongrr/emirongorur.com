@@ -2,19 +2,18 @@ import { dir } from "i18next";
 import { languages, fallbackLng } from "../i18n/settings";
 import { JsonLd } from "@components/JsonLd";
 import { Navbar } from "@components/Navbar";
-import { Inter } from "next/font/google";
 import { Providers } from "../provider";
-import { gitlabmono, incognito } from "../../../public/fonts/font";
+import {
+  gitlabmono,
+  incognito,
+  inter,
+  interGreek,
+  interLatinExt,
+} from "../../../public/fonts/font";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { buildPageMetadata, buildSiteJsonLd } from "../lib/seo";
 import { siteConfig } from "../config/site";
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--inter",
-});
 
 export async function generateStaticParams() {
   return languages.map((lng) => ({ lng }));
@@ -59,7 +58,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${incognito.variable} ${inter.className} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
+        className={`${incognito.variable} ${inter.variable} ${interLatinExt.variable} ${interGreek.variable} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
       >
         <Providers>
           <Navbar lng={lng} />

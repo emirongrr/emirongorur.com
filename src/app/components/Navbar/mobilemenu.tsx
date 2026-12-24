@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RxHamburgerMenu } from "react-icons/rx";
 import {
   HiBeaker,
@@ -26,27 +26,41 @@ export default function MobileMenu({ lng }: { lng: string }) {
     icon: iconByKey[item.key],
   }));
 
-  const onToggleNav = () => {
-    setNavShow((status) => {
-      if (status) {
-        document.body.style.overflow = "auto";
-      } else {
-        document.body.style.overflow = "hidden";
-      }
-      return !status;
-    });
-  };
+  const onToggleNav = () => setNavShow((status) => !status);
+
+  useEffect(() => {
+    if (!navShow) return;
+
+    // The menu is hidden on wide screens, so it must not keep the scroll lock.
+    const wide = window.matchMedia("(min-width: 768px)");
+    const close = () => setNavShow(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+
+    document.body.style.overflow = "hidden";
+    wide.addEventListener("change", close);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      wide.removeEventListener("change", close);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [navShow]);
 
   return (
     <>
       <button
         aria-label={isTurkish ? "Menüyü aç veya kapat" : "Toggle menu"}
+        aria-expanded={navShow}
         onClick={onToggleNav}
         className="md:hidden dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 rounded-md p-2"
       >
         <RxHamburgerMenu className="text-xl" />
       </button>
       <div
+        // Off screen but still in the page: keep it out of the tab order.
+        inert={!navShow}
         className={`md:hidden fixed left-0 top-0 z-10 h-full w-full transform duration-[600ms] ease-[cubic-bezier(0.7,0,0,1)] dark:bg-zinc-900 bg-white ${
           navShow ? "translate-x-0 rounded-none" : "translate-x-full"
         }`}
@@ -58,7 +72,7 @@ export default function MobileMenu({ lng }: { lng: string }) {
             aria-label={isTurkish ? "Menüyü aç veya kapat" : "Toggle menu"}
             onClick={onToggleNav}
             className={`md:hidden dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 rounded-full p-2 duration-500 ${
-              !navShow ? "-rotate-[360deg]" : null
+              !navShow ? "-rotate-[360deg]" : ""
             }`}
           >
             <HiOutlineX className="text-xl" />
@@ -71,7 +85,7 @@ export default function MobileMenu({ lng }: { lng: string }) {
                 <Link
                     key={link.title}
                     href={link.href}
-                    className="flex items-center gap-x-2 font-incognito font-semibold text-lg dark:shadow-line-dark shadow-line-light p-6 group"
+                    className="flex items-center gap-x-2 font-semibold text-lg text-zinc-800 dark:text-white p-6 group"
                     onClick={onToggleNav}
                   >
                     <link.icon

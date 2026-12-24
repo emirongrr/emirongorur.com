@@ -18,17 +18,17 @@ const LandingSectionBase = ({
   logoAlt: string;
 }) => {
   return (
-    <div className="flex justify-center items-center w-full min-h-full md:h-[calc(100vh-89px)] overflow-hidden">
-      <section className="flex w-full h-full flex-col">
-        <div className="flex-1 min-h-0">
+    <div className="flex w-full md:min-h-[calc(100vh-89px)] overflow-hidden">
+      <section className="flex w-full flex-col">
+        <div className="flex flex-1">
           <GradientBackground>
             <article className="flex flex-col items-center justify-center text-center w-full p-4 lg:p-8">
               {/* Title Section */}
-              <header className="mb-6 lg:max-w-2xl max-w-full">
-                <h1 className="font-incognito font-semibold tracking-tight text-3xl sm:text-5xl leading-tight text-white lg:min-w-[700px]">
+              <header className="mb-6 max-w-full lg:max-w-[700px]">
+                <h1 className="font-incognito font-semibold tracking-tight text-3xl sm:text-5xl leading-tight text-zinc-900 dark:text-white">
                   {title}
                 </h1>
-                <p className="text-base text-zinc-300 leading-relaxed mt-4">
+                <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {content}
                 </p>
               </header>

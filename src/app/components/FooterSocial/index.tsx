@@ -14,7 +14,7 @@ const FooterSocials: React.FC = () => {
           target="_blank"
           href="https://github.com/emirongrr"
           title="GitHub"
-          className="mx-4 my-2 text-gray-200 transition-transform transform hover:scale-125 hover:text-gray-600"
+          className="mx-4 my-2 text-zinc-700 dark:text-gray-200 transition-transform transform hover:scale-125 hover:text-gray-600"
           rel="noopener noreferrer"
         >
           <FaGithub className="text-2xl" />
@@ -27,7 +27,7 @@ const FooterSocials: React.FC = () => {
           target="_blank"
           href="https://linkedin.com/in/emirongorur"
           title="LinkedIn"
-          className="mx-4 my-2 text-gray-200  transition-transform transform hover:scale-125 hover:text-blue-700"
+          className="mx-4 my-2 text-zinc-700 dark:text-gray-200  transition-transform transform hover:scale-125 hover:text-blue-700"
           rel="noopener noreferrer"
         >
           <FaLinkedin className="text-2xl" />
@@ -40,7 +40,7 @@ const FooterSocials: React.FC = () => {
           target="_blank"
           href="https://x.com/emirongorur"
           title="X (Twitter)"
-          className="mx-4 my-2 text-gray-200  transition-transform transform hover:scale-125 hover:text-gray-500"
+          className="mx-4 my-2 text-zinc-700 dark:text-gray-200  transition-transform transform hover:scale-125 hover:text-gray-500"
           rel="noopener noreferrer"
         >
           <FaXTwitter className="text-2xl" />
@@ -53,7 +53,7 @@ const FooterSocials: React.FC = () => {
           target="_blank"
           href="https://farcaster.xyz/emirongrr"
           title="Farcaster"
-          className="mx-4 my-2 text-gray-200 transition-transform transform hover:scale-125 hover:text-purple-600"
+          className="mx-4 my-2 text-zinc-700 dark:text-gray-200 transition-transform transform hover:scale-125 hover:text-purple-600"
           rel="noopener noreferrer"
         >
           <SiFarcaster className="text-2xl" />
