@@ -2,13 +2,11 @@ import { Navbar } from "@components/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { ThemeProvider } from "@components/ThemeProvider";
-import { Inter } from "next/font/google";
+import { inter, interGreek, interLatinExt } from "../../fonts";
 import { getDictionary } from "../../lib/i18n";
 import { getLocale } from "../../lib/locale";
 import { locales, site } from "../../lib/site";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap" });
 
 type Props = { params: Promise<{ lng: string }> };
 
@@ -50,7 +48,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.className} bg-white text-zinc-700 dark:bg-zinc-900 dark:text-white`}
+        className={`${inter.variable} ${interLatinExt.variable} ${interGreek.variable} bg-white text-zinc-700 dark:bg-zinc-900 dark:text-white`}
       >
         <ThemeProvider>
           <Navbar locale={locale} t={getDictionary(locale)} />

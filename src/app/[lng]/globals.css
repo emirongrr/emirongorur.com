@@ -3,6 +3,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  font-family: var(--inter-latin-ext), var(--inter-greek), var(--inter), sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
